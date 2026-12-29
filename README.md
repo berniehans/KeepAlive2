@@ -24,11 +24,11 @@
 ## Preview
 
 <p align="center">
-  <img src="assets/keepalive2-preview.svg" width="840" alt="PAC-GHOST KEEPALIVE preview in Windows Terminal" />
+  <img src="assets/keepalive2-demo.gif" width="840" alt="KeepAlive2 — PAC-GHOST KEEPALIVE animated terminal demo" />
 </p>
 
 <p align="center">
-  <sub>Illustrative vector rendering of the real 62×25 frame (26 lines including the bottom border). If the window shrinks below <code>62×26</code>, it switches to a single compact status line; without VT100 support, it degrades to plain text.</sub>
+  <sub>Animated demo of the real 62×25 frame (26 lines including the bottom border): <code>Smart + Human</code> patrol, automatic <code>+100 F16!</code> pulse, live ghost themes (<code>[C]</code>) and key toggle (<code>[K]</code>), <code>Auto-PC</code> mode (<code>[A]</code>) with manual pulse (<code>[F]</code>), and pause (<code>[P]</code>). Below <code>62×26</code> it switches to a single compact status line; without VT100 support it degrades to plain text.</sub>
 </p>
 
 ## Features
