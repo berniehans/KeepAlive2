@@ -841,15 +841,15 @@ function Build-GhostFrame {
     $gBadge = "[$themeName]".PadRight(8)
     $kBadge = "[$ActiveKey]"
     if ($PulseAnimLeft -gt 0) {
-        $stPlain = '[* PULSO ]'
+        $stPlain = '[* PULSE ]'
         $stColor = $script:C_GREEN
     }
     elseif ($IsPaused) {
-        $stPlain = '[= PAUSA ]'
+        $stPlain = '[= PAUSE ]'
         $stColor = $script:C_SLATE
     }
     else {
-        $stPlain = '[● ACTIVO]'
+        $stPlain = '[● ACTIVE]'
         $stColor = $script:C_GREEN
     }
     # Layout inside ║...║ = 60 chars:
@@ -1099,8 +1099,8 @@ function Build-GhostFrame {
     $barEmptyStr  = '░' * $empty
     $barColor = if ($PulseAnimLeft -gt 0) { $script:C_GREEN } elseif ($IsPaused) { $script:C_SLATE } elseif ($ratio -ge 0.8) { $script:C_YELLOW } else { $script:C_CYAN }
     $timeRatio = ("{0} / {1}" -f (Format-MmSs $elapsedInCycle), (Format-MmSs $TargetSec)).PadLeft(19)
-    # Inner width = 60: "  Progreso  [" (13) + bar (24) + "] " (2) + timeRatio (19) + "  " (2) = 60
-    [void]$sb.Append("${MZ}║${RS}  ${script:C_TEXT}Progreso${RS}  ${script:C_DIM}[${RS}${barColor}${barFilledStr}${RS}${script:C_DIM}${barEmptyStr}]${RS} ${script:C_TITLE}${timeRatio}${RS}  ${MZ}║${EOL}")
+    # Inner width = 60: "  Progress  [" (13) + bar (24) + "] " (2) + timeRatio (19) + "  " (2) = 60
+    [void]$sb.Append("${MZ}║${RS}  ${script:C_TEXT}Progress${RS}  ${script:C_DIM}[${RS}${barColor}${barFilledStr}${RS}${script:C_DIM}${barEmptyStr}]${RS} ${script:C_TITLE}${timeRatio}${RS}  ${MZ}║${EOL}")
 
     # Row 16: Divider
     [void]$sb.Append("${MZ}$($script:BORDER_MID)${EOL}")
@@ -1108,11 +1108,11 @@ function Build-GhostFrame {
     # Rows 17..21: 2-Column Stats Table (each side exact 29 chars + '│' + 30 chars = 60!)
     $upStr = Format-Uptime $Uptime
     if (-not $script:NativeOk -or -not $SmartMode) {
-        $modeStr = if ($HumanMode) { 'Siempre + Humano' } else { 'Siempre (Fijo)' }
+        $modeStr = if ($HumanMode) { 'Always + Human' } else { 'Always (Fixed)' }
         $modeCol = $script:C_ORANGE
     }
     else {
-        $modeStr = if ($HumanMode) { 'Smart + Humano' } else { 'Smart (Fijo)' }
+        $modeStr = if ($HumanMode) { 'Smart + Human' } else { 'Smart (Fixed)' }
         $modeCol = $script:C_GREEN
     }
 
@@ -1121,12 +1121,12 @@ function Build-GhostFrame {
         $baseCol = $script:C_CYAN
     }
     elseif ($HumanMode) {
-        $humTag = if ($BaseIntervalSec -ge 3600) { '(Hum)' } else { '(Humano)' }
+        $humTag = if ($BaseIntervalSec -ge 3600) { '(Hum)' } else { '(Human)' }
         $baseStr = "~$(Format-MmSs $BaseIntervalSec) $humTag"
         $baseCol = $script:C_CYAN
     }
     else {
-        $baseStr = "$(Format-MmSs $BaseIntervalSec) (Fijo)"
+        $baseStr = "$(Format-MmSs $BaseIntervalSec) (Fixed)"
         $baseCol = $script:C_TEXT
     }
 
@@ -1141,17 +1141,17 @@ function Build-GhostFrame {
             $pcCol = $script:C_YELLOW
         }
         else {
-            $pcStr = "Sin limite ($pwrTag)"
+            $pcStr = "No limit ($pwrTag)"
             $pcCol = $script:C_DIM
         }
     }
 
     $idleStr = if ($script:NativeOk) { Format-MmSs $OsIdleSec } else { 'N/A' }
-    $nextStr = if ($IsPaused) { 'PAUSADO' } else { Format-MmSs $RemainingSec }
+    $nextStr = if ($IsPaused) { 'PAUSED' } else { Format-MmSs $RemainingSec }
     $nextCol = if ($IsPaused) { $script:C_SLATE } else { $script:C_YELLOW }
 
     if ($null -eq $AutoStopAt) {
-        $autoStr = 'Sin limite'
+        $autoStr = 'No limit'
         $autoCol = $script:C_DIM
     }
     else {
@@ -1166,30 +1166,30 @@ function Build-GhostFrame {
     # Total inside box = 29 + 1 + 30 = 60 (62 including outer ║ borders)
     $r1L = Fit-Text $StartTimeStr 16
     $r1R = Fit-Text $upStr 16
-    [void]$sb.Append("${MZ}║${RS}  ${script:C_DIM}Inicio  :${RS} ${script:C_CYAN}${r1L}${RS} ${MZ}│${RS}  ${script:C_DIM}Activo  :${RS} ${script:C_TEXT}${r1R}${RS}  ${MZ}║${EOL}")
+    [void]$sb.Append("${MZ}║${RS}  ${script:C_DIM}Start   :${RS} ${script:C_CYAN}${r1L}${RS} ${MZ}│${RS}  ${script:C_DIM}Uptime  :${RS} ${script:C_TEXT}${r1R}${RS}  ${MZ}║${EOL}")
 
     $r2L = Fit-Text ("$PulseCount") 16
     $r2R = Fit-Text $LastSentStr 16
-    [void]$sb.Append("${MZ}║${RS}  ${script:C_DIM}Pulsos  :${RS} ${script:C_GREEN}${r2L}${RS} ${MZ}│${RS}  ${script:C_DIM}Ultimo  :${RS} ${script:C_TEXT}${r2R}${RS}  ${MZ}║${EOL}")
+    [void]$sb.Append("${MZ}║${RS}  ${script:C_DIM}Pulses  :${RS} ${script:C_GREEN}${r2L}${RS} ${MZ}│${RS}  ${script:C_DIM}Last    :${RS} ${script:C_TEXT}${r2R}${RS}  ${MZ}║${EOL}")
 
     $r3L = Fit-Text $modeStr 16
     $r3R = Fit-Text $baseStr 16
-    [void]$sb.Append("${MZ}║${RS}  ${script:C_DIM}Modo    :${RS} ${modeCol}${r3L}${RS} ${MZ}│${RS}  ${script:C_DIM}Base    :${RS} ${baseCol}${r3R}${RS}  ${MZ}║${EOL}")
+    [void]$sb.Append("${MZ}║${RS}  ${script:C_DIM}Mode    :${RS} ${modeCol}${r3L}${RS} ${MZ}│${RS}  ${script:C_DIM}Base    :${RS} ${baseCol}${r3R}${RS}  ${MZ}║${EOL}")
 
     $r4L = Fit-Text $pcStr 16
     $r4R = Fit-Text $idleStr 16
-    [void]$sb.Append("${MZ}║${RS}  ${script:C_DIM}PC Limit:${RS} ${pcCol}${r4L}${RS} ${MZ}│${RS}  ${script:C_DIM}Inactivo:${RS} ${script:C_CYAN}${r4R}${RS}  ${MZ}║${EOL}")
+    [void]$sb.Append("${MZ}║${RS}  ${script:C_DIM}PC Limit:${RS} ${pcCol}${r4L}${RS} ${MZ}│${RS}  ${script:C_DIM}Idle    :${RS} ${script:C_CYAN}${r4R}${RS}  ${MZ}║${EOL}")
 
     $r5L = Fit-Text $autoStr 16
     $r5R = Fit-Text $nextStr 16
-    [void]$sb.Append("${MZ}║${RS}  ${script:C_DIM}Auto-Off:${RS} ${autoCol}${r5L}${RS} ${MZ}│${RS}  ${script:C_DIM}Proximo :${RS} ${nextCol}${r5R}${RS}  ${MZ}║${EOL}")
+    [void]$sb.Append("${MZ}║${RS}  ${script:C_DIM}Auto-Off:${RS} ${autoCol}${r5L}${RS} ${MZ}│${RS}  ${script:C_DIM}Next    :${RS} ${nextCol}${r5R}${RS}  ${MZ}║${EOL}")
 
     # Row 22: Divider
     [void]$sb.Append("${MZ}$($script:BORDER_MID)${EOL}")
 
     # Rows 23..24: Compact Hotkey Bar (60 inner chars each)
-    $hk1 = Format-HotkeyLine '  [+/-] Tiempo  [P] Pausa  [F] Pulso  [S] Smart  [H] Humano'
-    $hk2 = Format-HotkeyLine '  [A] Auto-PC  [C] Color  [K] Tecla  [T] Auto-Off  [Q] Salir'
+    $hk1 = Format-HotkeyLine '  [+/-] Time  [P] Pause  [F] Pulse  [S] Smart  [H] Human'
+    $hk2 = Format-HotkeyLine '  [A] Auto-PC  [C] Color  [K] Key  [T] Auto-Off  [Q] Quit'
     [void]$sb.Append("${MZ}║${RS}${hk1}${MZ}║${EOL}")
     [void]$sb.Append("${MZ}║${RS}${hk2}${MZ}║${EOL}")
 
@@ -1202,32 +1202,32 @@ function Build-GhostFrame {
 function Show-Help {
     Write-Host ''
     Write-Host 'PAC-GHOST KEEPALIVE - Retro Arcade Edition' -ForegroundColor Cyan
-    Write-Host 'Mantiene activo el equipo y aplicaciones (Teams/Slack) enviando F16/F15.' -ForegroundColor Gray
+    Write-Host 'Keeps Windows and apps (Teams/Slack) active by sending F16/F15.' -ForegroundColor Gray
     Write-Host ''
-    Write-Host 'USO:' -ForegroundColor Yellow
-    Write-Host '  keepalive2.cmd                      Menu con inicio auto en 5s (2m + Humano)'
-    Write-Host '  keepalive2.cmd auto [off]           Modo Auto-PC (adaptado al limite de Windows)'
-    Write-Host '  keepalive2.cmd <intervalo>          Inicia directo (ej. 45, 45s, 2m, 1m30s)'
-    Write-Host '  keepalive2.cmd <intervalo> <off>    Con auto-apagado (ej. 60 18:00 o 2m 2h)'
-    Write-Host '  keepalive2.cmd --inline [args]      Ejecuta en la ventana actual sin redimensionar'
-    Write-Host '  keepalive2.cmd --help | -h | /?     Muestra esta ayuda'
+    Write-Host 'USAGE:' -ForegroundColor Yellow
+    Write-Host '  keepalive2.cmd                      Menu with 5s auto-start (2m + Human)'
+    Write-Host '  keepalive2.cmd auto [off]           Auto-PC mode (adapted to Windows timeout)'
+    Write-Host '  keepalive2.cmd <interval>           Start directly (e.g. 45, 45s, 2m, 1m30s)'
+    Write-Host '  keepalive2.cmd <interval> <off>     With Auto-Off (e.g. 60 18:00 or 2m 2h)'
+    Write-Host '  keepalive2.cmd --inline [args]      Run in current window without resizing'
+    Write-Host '  keepalive2.cmd --help | -h | /?     Show this help'
     Write-Host ''
-    Write-Host 'RANGOS:' -ForegroundColor Yellow
-    Write-Host '  Intervalo   : 5s a 3600s (1h). Default: 2m (120s) con jitter Humano (+/-25%)'
-    Write-Host '  Auto-Off    : 2h, 1.5h, 90m, 2h30m, HH:mm (ej. 18:00) o 0 (sin limite)'
-    Write-Host '  Ventana     : Ajuste automatico a 66x28 (Windows Terminal / CMD clasico)'
+    Write-Host 'RANGES:' -ForegroundColor Yellow
+    Write-Host '  Interval    : 5s to 3600s (1h). Default: 2m (120s) with Human jitter (+/-25%)'
+    Write-Host '  Auto-Off    : 2h, 1.5h, 90m, 2h30m, HH:mm (e.g. 18:00), or 0 (no limit)'
+    Write-Host '  Window      : Auto-sized to 66x28 (Windows Terminal / classic CMD)'
     Write-Host ''
-    Write-Host 'ATAJOS EN VIVO:' -ForegroundColor Yellow
-    Write-Host '  + / - / Flechas Arriba/Abajo   Ajustar intervalo base en +/-10s'
-    Write-Host '  P / Espacio                    Pausar / Reanudar (libera anti-suspension)'
-    Write-Host '  F                              Disparar pulso manual ahora'
-    Write-Host '  S                              Alternar modo Smart (deteccion de inactividad)'
-    Write-Host '  H                              Alternar modo Humano/casual (+/-25%) vs Fijo'
-    Write-Host '  A                              Alternar modo Auto-PC (tiempo de Windows)'
-    Write-Host '  C                              Cambiar fantasma (INKY/BLINKY/PINKY/CLYDE/ARCADE)'
-    Write-Host '  K                              Alternar tecla enviada (F16 <-> F15)'
-    Write-Host '  T                              Configurar o quitar auto-apagado'
-    Write-Host '  Q / Esc / Ctrl+C               Salir limpiamente'
+    Write-Host 'LIVE HOTKEYS:' -ForegroundColor Yellow
+    Write-Host '  + / - / Up/Down Arrows         Adjust base interval by +/-10s'
+    Write-Host '  P / Space                      Pause / Resume (releases keep-awake)'
+    Write-Host '  F                              Trigger manual pulse now'
+    Write-Host '  S                              Toggle Smart mode (OS idle detection)'
+    Write-Host '  H                              Toggle Human/casual mode (+/-25%) vs Fixed'
+    Write-Host '  A                              Toggle Auto-PC mode (Windows timeout)'
+    Write-Host '  C                              Switch ghost theme (INKY/BLINKY/PINKY/CLYDE/ARCADE)'
+    Write-Host '  K                              Toggle synthetic key (F16 <-> F15)'
+    Write-Host '  T                              Set or clear Auto-Off timer'
+    Write-Host '  Q / Esc / Ctrl+C               Exit cleanly'
     Write-Host ''
 }
 
@@ -1254,10 +1254,10 @@ function Show-StartupBanner {
 # --- Parse CLI Arguments ------------------------------------------------------
 function Prompt-AutoOff {
     while ($true) {
-        $offInput = Read-Host 'Auto-apagado opcional (ej. 2h, 90m, 18:00; Enter = sin limite)'
+        $offInput = Read-Host 'Optional Auto-Off (e.g. 2h, 90m, 18:00; Enter = no limit)'
         $parsedOff = Parse-AutoStopInput -Text $offInput
         if ($parsedOff -is [string] -and $parsedOff -eq 'INVALID') {
-            Write-Host 'Formato invalido. Usa 2h, 1.5h, 90m, 2h30m, HH:mm (ej. 18:00) o Enter.' -ForegroundColor Red
+            Write-Host 'Invalid format. Use 2h, 1.5h, 90m, 2h30m, HH:mm (e.g. 18:00), or Enter.' -ForegroundColor Red
             continue
         }
         return $parsedOff
@@ -1305,7 +1305,7 @@ if ($forwardTokens.Count -gt 0) {
     else {
         $parsedInt = Parse-IntervalInput -Text $forwardTokens[0]
         if ($null -eq $parsedInt) {
-            Write-Host "Error: intervalo invalido '$($forwardTokens[0])'. Usa 'auto' o valores entre 5s y 3600s (ej. 45, 2m, 1m30s)." -ForegroundColor Red
+            Write-Host "Error: invalid interval '$($forwardTokens[0])'. Use 'auto' or values between 5s and 3600s (e.g. 45, 2m, 1m30s)." -ForegroundColor Red
             try { [Console]::OutputEncoding = $origEncoding } catch { }
             exit 1
         }
@@ -1316,7 +1316,7 @@ if ($forwardTokens.Count -gt 0) {
     if ($forwardTokens.Count -ge 2) {
         $parsedOff = Parse-AutoStopInput -Text $forwardTokens[1]
         if ($parsedOff -is [string] -and $parsedOff -eq 'INVALID') {
-            Write-Host "Error: auto-apagado invalido '$($forwardTokens[1])'. Ejemplos: 2h, 90m, 18:00 o 0." -ForegroundColor Red
+            Write-Host "Error: invalid Auto-Off '$($forwardTokens[1])'. Examples: 2h, 90m, 18:00, or 0." -ForegroundColor Red
             try { [Console]::OutputEncoding = $origEncoding } catch { }
             exit 1
         }
@@ -1331,37 +1331,37 @@ if (Ensure-WindowSize -AlreadySized $isSized -ForwardTokens $forwardTokens) {
 }
 try { $Host.UI.RawUI.WindowTitle = 'Pac-Ghost KeepAlive' } catch { }
 
-# --- Interactive Startup Menu (5s Auto-Start -> 2m + Humano) ------------------
+# --- Interactive Startup Menu (5s Auto-Start -> 2m + Human) -------------------
 if (-not $skipMenu) {
     try { Clear-Host } catch { }
     Show-StartupBanner
 
-    $pwrLabel = if ($pcInfo.OnAC) { 'AC' } else { 'Bateria' }
+    $pwrLabel = if ($pcInfo.OnAC) { 'AC' } else { 'Battery' }
     if ($pcInfo.MinTimeoutSec -gt 0) {
-        $dispTxt  = if ($pcInfo.DisplaySec -gt 0) { Format-MmSs $pcInfo.DisplaySec } else { 'Nunca' }
-        $sleepTxt = if ($pcInfo.SleepSec -gt 0) { Format-MmSs $pcInfo.SleepSec } else { 'Nunca' }
+        $dispTxt  = if ($pcInfo.DisplaySec -gt 0) { Format-MmSs $pcInfo.DisplaySec } else { 'Never' }
+        $sleepTxt = if ($pcInfo.SleepSec -gt 0) { Format-MmSs $pcInfo.SleepSec } else { 'Never' }
         $minTxt   = Format-MmSs $pcInfo.MinTimeoutSec
         $autoRec  = Format-MmSs (Get-AutoPcInterval -MinTimeoutSec $pcInfo.MinTimeoutSec)
-        Write-Host "Energia PC ($pwrLabel): Pant $dispTxt | Susp $sleepTxt" -ForegroundColor Cyan
+        Write-Host "PC Power ($pwrLabel): Display $dispTxt | Sleep $sleepTxt" -ForegroundColor Cyan
         if ($pcInfo.LockSec -gt 0) {
-            Write-Host "Bloq $(Format-MmSs $pcInfo.LockSec) | Limite: $minTxt | Auto-PC: ~$autoRec" -ForegroundColor Cyan
+            Write-Host "Lock $(Format-MmSs $pcInfo.LockSec) | Limit: $minTxt | Auto-PC: ~$autoRec" -ForegroundColor Cyan
         }
         else {
-            Write-Host "Limite: $minTxt | Auto-PC: ~$autoRec" -ForegroundColor Cyan
+            Write-Host "Limit: $minTxt | Auto-PC: ~$autoRec" -ForegroundColor Cyan
         }
     }
     else {
-        Write-Host "Energia PC ($pwrLabel): Sin limite (Auto-PC: ~02:00)" -ForegroundColor DarkCyan
+        Write-Host "PC Power ($pwrLabel): No limit (Auto-PC: ~02:00)" -ForegroundColor DarkCyan
     }
     Write-Host ''
 
-    Write-Host 'Selecciona el intervalo base:' -ForegroundColor Yellow
+    Write-Host 'Select base interval:' -ForegroundColor Yellow
     Write-Host '  [1] 30s'
     Write-Host '  [2] 60s'
     Write-Host '  [3] 2m   (120s - Default)'
     Write-Host '  [4] 5m   (300s)'
-    Write-Host '  [5] Personalizado'
-    Write-Host '  [A] Auto-PC (adaptado al tiempo de Windows)'
+    Write-Host '  [5] Custom'
+    Write-Host '  [A] Auto-PC (adapted to Windows timeout)'
     Write-Host ''
 
     $inputRedirected = $false
@@ -1375,7 +1375,7 @@ if (-not $skipMenu) {
             $secsLeft = [int][Math]::Ceiling((5000 - $cdWatch.ElapsedMilliseconds) / 1000.0)
             if ($secsLeft -ne $lastShownSec) {
                 $lastShownSec = $secsLeft
-                Write-Host -NoNewline ("`rAuto en ${secsLeft}s (2m+Humano) [Enter=Ya | 1-5/A | T=Off]  ") -ForegroundColor Yellow
+                Write-Host -NoNewline ("`rAuto in ${secsLeft}s (2m+Human) [Enter=Now | 1-5/A | T=Off]  ") -ForegroundColor Yellow
             }
             $keyAvail = $false
             try { $keyAvail = [Console]::KeyAvailable } catch { break }
@@ -1389,7 +1389,7 @@ if (-not $skipMenu) {
     }
 
     if ($null -eq $menuKey) {
-        # 5s elapsed (or redirected input): auto-start with 2m + Smart + Humano
+        # 5s elapsed (or redirected input): auto-start with 2m + Smart + Human
         $IntervalSeconds = 120
         $humanMode = $true
         $autoPcMode = $false
@@ -1408,7 +1408,7 @@ if (-not $skipMenu) {
         elseif ($mCh -eq 'Q' -or $mVk -eq [ConsoleKey]::Escape) {
             try { [Console]::OutputEncoding = $origEncoding } catch { }
             try { if ($origTitle -ne '') { $Host.UI.RawUI.WindowTitle = $origTitle } } catch { }
-            Write-Host 'Inicio cancelado.' -ForegroundColor Yellow
+            Write-Host 'Startup canceled.' -ForegroundColor Yellow
             exit 0
         }
         elseif ($mCh -eq '1') {
@@ -1430,18 +1430,18 @@ if (-not $skipMenu) {
         elseif ($mCh -eq 'A') {
             $autoPcMode = $true
             $IntervalSeconds = Get-AutoPcInterval -MinTimeoutSec $pcInfo.MinTimeoutSec
-            Write-Host "Auto-PC activado -> intervalo base: $(Format-MmSs $IntervalSeconds) (+ modo Humano)" -ForegroundColor Green
+            Write-Host "Auto-PC enabled -> base interval: $(Format-MmSs $IntervalSeconds) (+ Human mode)" -ForegroundColor Green
             $autoStopAt = Prompt-AutoOff
         }
         elseif ($mCh -eq '5') {
             while ($true) {
-                $custom = Read-Host 'Ingresa intervalo (5s a 3600s, ej. 45, 2m, 1m30s)'
+                $custom = Read-Host 'Enter interval (5s to 3600s, e.g. 45, 2m, 1m30s)'
                 $parsed = Parse-IntervalInput -Text $custom
                 if ($null -ne $parsed) {
                     $IntervalSeconds = $parsed
                     break
                 }
-                Write-Host 'Valor invalido. Usa entre 5s y 3600s (ej. 45, 2m, 1m30s).' -ForegroundColor Red
+                Write-Host 'Invalid value. Use between 5s and 3600s (e.g. 45, 2m, 1m30s).' -ForegroundColor Red
             }
             $autoStopAt = Prompt-AutoOff
         }
@@ -1452,7 +1452,7 @@ if (-not $skipMenu) {
         else {
             # Any other key: cancel countdown and fall back to full interactive choice
             while ($true) {
-                $choice = Read-Host 'Opcion o valor directo (Enter = 2m, A = Auto-PC, ej. 45, 90s, 3m)'
+                $choice = Read-Host 'Option or direct value (Enter = 2m, A = Auto-PC, e.g. 45, 90s, 3m)'
                 if ($null -eq $choice) { $choice = '' }
                 $choice = $choice.Trim()
 
@@ -1469,13 +1469,13 @@ if (-not $skipMenu) {
                     break
                 }
                 elseif ($choice -eq '5') {
-                    $custom = Read-Host 'Ingresa intervalo (5s a 3600s, ej. 45, 2m, 1m30s)'
+                    $custom = Read-Host 'Enter interval (5s to 3600s, e.g. 45, 2m, 1m30s)'
                     $parsed = Parse-IntervalInput -Text $custom
                     if ($null -ne $parsed) {
                         $IntervalSeconds = $parsed
                         break
                     }
-                    Write-Host 'Valor invalido. Usa entre 5s y 3600s (ej. 45, 2m, 1m30s).' -ForegroundColor Red
+                    Write-Host 'Invalid value. Use between 5s and 3600s (e.g. 45, 2m, 1m30s).' -ForegroundColor Red
                 }
                 else {
                     $parsed = Parse-IntervalInput -Text $choice
@@ -1483,7 +1483,7 @@ if (-not $skipMenu) {
                         $IntervalSeconds = $parsed
                         break
                     }
-                    Write-Host 'Opcion invalida. Elige 1-5, A, o escribe un tiempo (ej. 45, 2m).' -ForegroundColor Red
+                    Write-Host 'Invalid option. Choose 1-5, A, or enter a duration (e.g. 45, 2m).' -ForegroundColor Red
                 }
             }
             Write-Host ''
@@ -1497,7 +1497,7 @@ $wshell = New-Object -ComObject WScript.Shell
 $pulseCount = 0
 $startDateTime = Get-Date
 $startTimeStr = $startDateTime.ToString('HH:mm:ss')
-$lastSentStr = 'Esperando...'
+$lastSentStr = 'Waiting...'
 $activeKey = 'F16'
 $smartMode = $script:NativeOk
 $isPaused = $false
@@ -1507,7 +1507,7 @@ $pulseAnimLeft = 0
 $blinkLeft = 0
 $frameTick = 0
 $lastTitleUpdate = -1.0
-$exitReason = 'Detenido por usuario'
+$exitReason = 'Stopped by user'
 $forceExit = $false
 $currentTargetSec = Get-NextTargetSeconds -BaseSec $IntervalSeconds -HumanMode $humanMode -SafeMaxSec $pcInfo.SafeMaxSec -PrevTarget 0
 
@@ -1535,7 +1535,7 @@ try {
 
         # 1) Check Auto-Stop
         if ($null -ne $autoStopAt -and (Get-Date) -ge $autoStopAt) {
-            $exitReason = "Auto-apagado programado ($($autoStopAt.ToString('HH:mm')))"
+            $exitReason = "Scheduled Auto-Off ($($autoStopAt.ToString('HH:mm')))"
             break
         }
 
@@ -1555,7 +1555,7 @@ try {
             }
 
             if ($ch -eq 'Q' -or $vk -eq [ConsoleKey]::Escape) {
-                $exitReason = 'Salida solicitada por usuario'
+                $exitReason = 'Exit requested by user'
                 $forceExit = $true
                 break
             }
@@ -1616,11 +1616,11 @@ try {
                     [Console]::SetCursorPosition(0, $promptRow)
                     Write-Host -NoNewline (" " * [Math]::Max(1, [Console]::WindowWidth - 1))
                     [Console]::SetCursorPosition(0, $promptRow)
-                    $newOff = Read-Host 'Auto-Off (2h, 30m, 18:00, 0=quitar, Enter=cancel)'
+                    $newOff = Read-Host 'Auto-Off (2h, 30m, 18:00, 0=clear, Enter=cancel)'
                     if ($null -ne $newOff -and $newOff.Trim() -ne '') {
                         $parsedNewOff = Parse-AutoStopInput -Text $newOff
                         if ($parsedNewOff -is [string] -and $parsedNewOff -eq 'INVALID') {
-                            Write-Host 'Formato invalido. Se mantiene configuracion actual.' -ForegroundColor Red
+                            Write-Host 'Invalid format. Keeping current setting.' -ForegroundColor Red
                             Start-Sleep -Milliseconds 800
                         }
                         else {
@@ -1739,8 +1739,8 @@ try {
                 try { Clear-Host } catch { }
                 $prevCompact = $true
             }
-            $stLabel = if ($isPaused) { 'PAUSA' } else { 'ACTIVO' }
-            $compactMsg = "PAC-GHOST [$stLabel] | $activeKey | Pulsos: $pulseCount | Prox: $(Format-MmSs $remainingSec) | (Q salir)"
+            $stLabel = if ($isPaused) { 'PAUSED' } else { 'ACTIVE' }
+            $compactMsg = "PAC-GHOST [$stLabel] | $activeKey | Pulses: $pulseCount | Next: $(Format-MmSs $remainingSec) | (Q quit)"
             $maxLen = [Math]::Max(1, $winW - 1)
             if ($compactMsg.Length -gt $maxLen) { $compactMsg = $compactMsg.Substring(0, $maxLen) }
             if ($script:vtEnabled) {
@@ -1829,6 +1829,6 @@ finally {
     }
     $totalUp = if ($null -ne $uptimeWatch) { Format-Uptime $uptimeWatch.Elapsed } else { '00:00:00' }
     Write-Host ''
-    Write-Host "Ghost Mode desactivado: $exitReason" -ForegroundColor Green
-    Write-Host "Tiempo: $totalUp | Pulsos: $pulseCount | Tecla: $activeKey" -ForegroundColor Cyan
+    Write-Host "Ghost Mode disabled: $exitReason" -ForegroundColor Green
+    Write-Host "Uptime: $totalUp | Pulses: $pulseCount | Key: $activeKey" -ForegroundColor Cyan
 }

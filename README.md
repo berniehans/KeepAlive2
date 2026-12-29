@@ -28,7 +28,7 @@
 </p>
 
 <p align="center">
-  <sub>Illustrative vector rendering of the real 62×25 frame (26 lines including the bottom border). The runtime console UI inside <code>keepalive2.cmd</code> is currently displayed in Spanish. If the window shrinks below <code>62×26</code>, it switches to a single compact status line; without VT100 support, it degrades to plain text.</sub>
+  <sub>Illustrative vector rendering of the real 62×25 frame (26 lines including the bottom border). If the window shrinks below <code>62×26</code>, it switches to a single compact status line; without VT100 support, it degrades to plain text.</sub>
 </p>
 
 ## Features
