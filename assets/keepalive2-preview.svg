@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="610" viewBox="0 0 880 610" role="img" aria-labelledby="prev-title prev-desc">
+<title id="prev-title">Vista previa de PAC-GHOST KEEPALIVE en Windows Terminal</title>
+<desc id="prev-desc">Maqueta vectorial fiel del frame 62x25 de keepalive2.cmd con fantasma Inky 14x14, estrellas, barra de progreso, tabla de telemetría y atajos en vivo.</desc>
+<defs>
+  <linearGradient id="termBg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0b1020"/>
+    <stop offset="100%" stop-color="#080c18"/>
+  </linearGradient>
+  <clipPath id="winClip">
+    <rect x="1" y="1" width="878" height="608" rx="12"/>
+  </clipPath>
+</defs>
+
+<!-- Windows Terminal Window Frame -->
+<rect x="1" y="1" width="878" height="608" rx="12" fill="url(#termBg)" stroke="#243054" stroke-width="2"/>
+<g clip-path="url(#winClip)">
+  <!-- Titlebar -->
+  <rect x="0" y="0" width="880" height="42" fill="#14192c"/>
+  <line x1="0" y1="42" x2="880" y2="42" stroke="#243054" stroke-width="1"/>
+  <!-- Active Tab -->
+  <path d="M14 42 V16 Q14 9 21 9 H574 Q581 9 581 16 V42 Z" fill="#0b1020"/>
+  <path d="M14 42 V16 Q14 9 21 9 H574 Q581 9 581 16 V42" fill="none" stroke="#243054" stroke-width="1"/>
+  <line x1="15" y1="42" x2="580" y2="42" stroke="#0b1020" stroke-width="2"/>
+  <!-- Mini ghost icon inside tab -->
+  <g transform="translate(27, 17)" shape-rendering="crispEdges">
+    <rect x="3" y="0" width="6" height="1" fill="#00e6ff"/>
+    <rect x="1" y="1" width="10" height="2" fill="#00e6ff"/>
+    <rect x="0" y="3" width="12" height="7" fill="#00e6ff"/>
+    <rect x="2" y="3" width="3" height="3" fill="#ffffff"/>
+    <rect x="7" y="3" width="3" height="3" fill="#ffffff"/>
+    <rect x="4" y="4" width="1.5" height="2" fill="#1e41ff"/>
+    <rect x="9" y="4" width="1.5" height="2" fill="#1e41ff"/>
+    <rect x="0" y="10" width="3" height="2" fill="#00e6ff"/>
+    <rect x="4.5" y="10" width="3" height="2" fill="#00e6ff"/>
+    <rect x="9" y="10" width="3" height="2" fill="#00e6ff"/>
+  </g>
+  <text x="48" y="30" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#dbe4f8">Ghost Mode [ON] | Next: 00:42 | Pulses: 14 | F16 | Off: 10:30</text>
+  <!-- Tab close & new-tab icons -->
+  <text x="560" y="30" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#6f7ca1">×</text>
+  <text x="602" y="30" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="17" fill="#6f7ca1">+</text>
+  <!-- Window control buttons -->
+  <g stroke="#7d89ad" stroke-width="1.25" fill="none" stroke-linecap="round">
+    <line x1="766" y1="22" x2="778" y2="22"/>
+    <rect x="808" y="16" width="11" height="11" rx="0.5"/>
+    <line x1="849" y1="16" x2="860" y2="27"/>
+    <line x1="860" y1="16" x2="849" y2="27"/>
+  </g>
+</g>
+
+<!-- Double-line Arcade Maze Borders (exact 62x25 visual structure) -->
+<g stroke="#2d5fff" stroke-width="1.4" fill="none" stroke-linecap="square">
+  <!-- Outer frame double lines -->
+  <path d="M41.94,70 H838.06 V570 H41.94 Z"/>
+  <path d="M45.14,73.2 H834.86 V566.8 H45.14 Z"/>
+  <line x1="45.14" y1="108.4" x2="834.86" y2="108.4"/>
+  <line x1="45.14" y1="111.6" x2="834.86" y2="111.6"/>
+  <line x1="45.14" y1="348.4" x2="834.86" y2="348.4"/>
+  <line x1="45.14" y1="351.6" x2="834.86" y2="351.6"/>
+  <line x1="45.14" y1="388.4" x2="834.86" y2="388.4"/>
+  <line x1="45.14" y1="391.6" x2="834.86" y2="391.6"/>
+  <line x1="45.14" y1="508.4" x2="834.86" y2="508.4"/>
+  <line x1="45.14" y1="511.6" x2="834.86" y2="511.6"/>
+</g>
+<line x1="433.5" y1="392" x2="433.5" y2="508" stroke="#2d5fff" stroke-width="1.4"/>
+
+<!-- Row 1: Console Header -->
+<g font-family="'Cascadia Mono','JetBrains Mono','Consolas','DejaVu Sans Mono',monospace" font-size="14" font-weight="700">
+  <text x="82.5" y="94.5" fill="#ffe646" letter-spacing="0.3">PAC-GHOST KEEPALIVE</text>
+  <text x="368.5" y="94.5" fill="#00e6ff">[INKY]</text>
+  <text x="492" y="94.5" fill="#ffe16e">[F16]</text>
+  <text x="797.5" y="94.5" text-anchor="end" fill="#28ff5f">[● ACTIVO]</text>
+</g>
+
+<!-- Playfield Stars (from $script:Stars, frameTick=24) -->
+<g font-family="'Cascadia Mono','JetBrains Mono','Consolas','DejaVu Sans Mono',monospace" font-size="13.5" text-anchor="middle">
+  <text x="108.5" y="134.5" fill="#5f6e9b">.</text>
+  <text x="251.5" y="134.5" fill="#d2ebff">+</text>
+  <text x="602.5" y="134.5" fill="#5f6e9b">.</text>
+  <text x="758.5" y="134.5" fill="#ffe646">*</text>
+  <text x="186.5" y="154.5" fill="#d2ebff">+</text>
+  <text x="355.5" y="154.5" fill="#5f6e9b">.</text>
+  <text x="693.5" y="154.5" fill="#d2ebff">+</text>
+  <text x="95.5" y="174.5" fill="#5f6e9b">.</text>
+  <text x="784.5" y="174.5" fill="#d2ebff">+</text>
+  <text x="160.5" y="194.5" fill="#ffe646">*</text>
+  <text x="745.5" y="194.5" fill="#5f6e9b">.</text>
+  <text x="121.5" y="214.5" fill="#d2ebff">+</text>
+  <text x="706.5" y="214.5" fill="#5f6e9b">.</text>
+  <text x="212.5" y="234.5" fill="#5f6e9b">.</text>
+  <text x="667.5" y="234.5" fill="#5f6e9b">.</text>
+  <text x="329.5" y="254.5" fill="#d2ebff">+</text>
+  <text x="771.5" y="254.5" fill="#5f6e9b">.</text>
+  <text x="147.5" y="274.5" fill="#5f6e9b">.</text>
+</g>
+
+<!-- Motion trail behind flying ghost -->
+<g fill="#00e6ff" shape-rendering="crispEdges">
+  <rect x="364" y="182" width="2.5" height="2.5" opacity="0.55"/>
+  <rect x="369" y="182" width="2.5" height="2.5" opacity="0.55"/>
+  <rect x="364" y="187" width="2.5" height="2.5" opacity="0.55"/>
+  <rect x="369" y="187" width="2.5" height="2.5" opacity="0.55"/>
+  <rect x="364" y="192" width="2.5" height="2.5" opacity="0.55"/>
+  <rect x="369" y="192" width="2.5" height="2.5" opacity="0.55"/>
+  <rect x="364" y="196" width="2.5" height="2.5" opacity="0.55"/>
+  <rect x="369" y="196" width="2.5" height="2.5" opacity="0.55"/>
+  <circle cx="342.5" cy="210" r="2.0" opacity="0.82"/>
+  <circle cx="316.5" cy="230" r="1.5" opacity="0.55"/>
+</g>
+
+<!-- Ghost Sprite INKY (RightA, 14x14 mapped to 14x7 half-block cells) -->
+<g shape-rendering="crispEdges">
+  <rect x="427" y="140" width="78" height="10" fill="#00e6ff"/>
+  <rect x="401" y="150" width="26" height="10" fill="#00e6ff"/>
+  <rect x="427" y="150" width="26" height="10" fill="#a0ffff"/>
+  <rect x="453" y="150" width="78" height="10" fill="#00e6ff"/>
+  <rect x="388" y="160" width="13" height="10" fill="#00e6ff"/>
+  <rect x="401" y="160" width="13" height="10" fill="#a0ffff"/>
+  <rect x="414" y="160" width="130" height="10" fill="#00e6ff"/>
+  <rect x="388" y="170" width="13" height="10" fill="#00e6ff"/>
+  <rect x="401" y="170" width="13" height="10" fill="#a0ffff"/>
+  <rect x="414" y="170" width="13" height="10" fill="#00e6ff"/>
+  <rect x="427" y="170" width="26" height="10" fill="#ffffff"/>
+  <rect x="453" y="170" width="52" height="10" fill="#00e6ff"/>
+  <rect x="505" y="170" width="26" height="10" fill="#ffffff"/>
+  <rect x="531" y="170" width="13" height="10" fill="#00e6ff"/>
+  <rect x="375" y="180" width="39" height="10" fill="#00e6ff"/>
+  <rect x="414" y="180" width="52" height="10" fill="#ffffff"/>
+  <rect x="466" y="180" width="26" height="10" fill="#00e6ff"/>
+  <rect x="492" y="180" width="52" height="10" fill="#ffffff"/>
+  <rect x="544" y="180" width="13" height="10" fill="#00e6ff"/>
+  <rect x="375" y="190" width="39" height="10" fill="#00e6ff"/>
+  <rect x="414" y="190" width="26" height="10" fill="#ffffff"/>
+  <rect x="440" y="190" width="26" height="10" fill="#1e41ff"/>
+  <rect x="466" y="190" width="26" height="10" fill="#00e6ff"/>
+  <rect x="492" y="190" width="26" height="10" fill="#ffffff"/>
+  <rect x="518" y="190" width="26" height="10" fill="#1e41ff"/>
+  <rect x="544" y="190" width="13" height="10" fill="#00e6ff"/>
+  <rect x="375" y="200" width="39" height="10" fill="#00e6ff"/>
+  <rect x="414" y="200" width="26" height="10" fill="#ffffff"/>
+  <rect x="440" y="200" width="26" height="10" fill="#1e41ff"/>
+  <rect x="466" y="200" width="26" height="10" fill="#00e6ff"/>
+  <rect x="492" y="200" width="26" height="10" fill="#ffffff"/>
+  <rect x="518" y="200" width="26" height="10" fill="#1e41ff"/>
+  <rect x="544" y="200" width="13" height="10" fill="#00e6ff"/>
+  <rect x="375" y="210" width="52" height="10" fill="#00e6ff"/>
+  <rect x="427" y="210" width="26" height="10" fill="#ffffff"/>
+  <rect x="453" y="210" width="52" height="10" fill="#00e6ff"/>
+  <rect x="505" y="210" width="26" height="10" fill="#ffffff"/>
+  <rect x="531" y="210" width="26" height="10" fill="#00e6ff"/>
+  <rect x="375" y="220" width="182" height="10" fill="#00e6ff"/>
+  <rect x="375" y="230" width="182" height="10" fill="#00e6ff"/>
+  <rect x="375" y="240" width="182" height="10" fill="#00e6ff"/>
+  <rect x="375" y="250" width="182" height="10" fill="#00e6ff"/>
+  <rect x="375" y="260" width="52" height="10" fill="#00e6ff"/>
+  <rect x="440" y="260" width="52" height="10" fill="#00e6ff"/>
+  <rect x="505" y="260" width="52" height="10" fill="#00e6ff"/>
+  <rect x="375" y="270" width="26" height="10" fill="#00e6ff"/>
+  <rect x="440" y="270" width="52" height="10" fill="#00e6ff"/>
+  <rect x="531" y="270" width="26" height="10" fill="#00e6ff"/>
+</g>
+
+<!-- Row 12: Pac-Man dots & Power Pellets -->
+<g fill="#ffc39b">
+  <circle cx="95.5" cy="310" r="5.5"/>
+  <circle cx="147.5" cy="310" r="2.2"/>
+  <circle cx="199.5" cy="310" r="2.2"/>
+  <circle cx="251.5" cy="310" r="2.2"/>
+  <circle cx="303.5" cy="310" r="2.2"/>
+  <circle cx="355.5" cy="310" r="2.2"/>
+  <circle cx="407.5" cy="310" r="2.2"/>
+  <circle cx="459.5" cy="310" r="2.2"/>
+  <circle cx="511.5" cy="310" r="2.2"/>
+  <circle cx="563.5" cy="310" r="2.2"/>
+  <circle cx="615.5" cy="310" r="2.2"/>
+  <circle cx="667.5" cy="310" r="2.2"/>
+  <circle cx="719.5" cy="310" r="2.2"/>
+  <circle cx="771.5" cy="310" r="5.5"/>
+</g>
+
+<!-- Row 13: Dynamic ground shadow -->
+<g fill="#415591" shape-rendering="crispEdges">
+  <rect x="427" y="325" width="26" height="10" opacity="0.28"/>
+  <rect x="453" y="325" width="26" height="10" opacity="0.68"/>
+  <rect x="479" y="325" width="26" height="10" opacity="0.28"/>
+</g>
+
+<!-- Row 15: Progress Bar (16/24 filled) -->
+<text x="76" y="374.5" font-family="'Cascadia Mono','JetBrains Mono','Consolas','DejaVu Sans Mono',monospace" font-size="13.5" fill="#e1e8f8">Progreso</text>
+<text x="203" y="374.5" font-family="'Cascadia Mono','JetBrains Mono','Consolas','DejaVu Sans Mono',monospace" font-size="14" fill="#7882a5">[</text>
+<g shape-rendering="crispEdges">
+  <rect x="219" y="364" width="208" height="12" fill="#00e6ff"/>
+  <rect x="427" y="364" width="104" height="12" fill="#2a3559"/>
+  <line x1="427" y1="364" x2="427" y2="376" stroke="#0b1020" stroke-width="1"/>
+  <line x1="440" y1="364" x2="440" y2="376" stroke="#0b1020" stroke-width="1"/>
+  <line x1="453" y1="364" x2="453" y2="376" stroke="#0b1020" stroke-width="1"/>
+  <line x1="466" y1="364" x2="466" y2="376" stroke="#0b1020" stroke-width="1"/>
+  <line x1="479" y1="364" x2="479" y2="376" stroke="#0b1020" stroke-width="1"/>
+  <line x1="492" y1="364" x2="492" y2="376" stroke="#0b1020" stroke-width="1"/>
+  <line x1="505" y1="364" x2="505" y2="376" stroke="#0b1020" stroke-width="1"/>
+  <line x1="518" y1="364" x2="518" y2="376" stroke="#0b1020" stroke-width="1"/>
+</g>
+<text x="534" y="374.5" font-family="'Cascadia Mono','JetBrains Mono','Consolas','DejaVu Sans Mono',monospace" font-size="14" fill="#7882a5">]</text>
+<text x="804" y="374.5" text-anchor="end" font-family="'Cascadia Mono','JetBrains Mono','Consolas','DejaVu Sans Mono',monospace" font-size="13.5" font-weight="600" fill="#ffe646">01:18 / 02:00</text>
+
+<!-- Rows 17-21: Two-Column Telemetry Table -->
+<g font-family="'Cascadia Mono','JetBrains Mono','Consolas','DejaVu Sans Mono',monospace" font-size="13.5">
+  <text x="76" y="414.5" fill="#7882a5">Inicio</text>
+  <text x="177.4" y="414.5" fill="#7882a5">:</text>
+  <text x="200.8" y="414.5" fill="#00e6ff">09:15:00</text>
+  <text x="466" y="414.5" fill="#7882a5">Activo</text>
+  <text x="567.4" y="414.5" fill="#7882a5">:</text>
+  <text x="590.8" y="414.5" fill="#e1e8f8">00:34:12</text>
+  <text x="76" y="434.5" fill="#7882a5">Pulsos</text>
+  <text x="177.4" y="434.5" fill="#7882a5">:</text>
+  <text x="200.8" y="434.5" fill="#28ff5f">14</text>
+  <text x="466" y="434.5" fill="#7882a5">Ultimo</text>
+  <text x="567.4" y="434.5" fill="#7882a5">:</text>
+  <text x="590.8" y="434.5" fill="#e1e8f8">09:47:54</text>
+  <text x="76" y="454.5" fill="#7882a5">Modo</text>
+  <text x="177.4" y="454.5" fill="#7882a5">:</text>
+  <text x="200.8" y="454.5" fill="#28ff5f">Smart + Humano</text>
+  <text x="466" y="454.5" fill="#7882a5">Base</text>
+  <text x="567.4" y="454.5" fill="#7882a5">:</text>
+  <text x="590.8" y="454.5" fill="#00e6ff">~02:00 (Humano)</text>
+  <text x="76" y="474.5" fill="#7882a5">PC Limit</text>
+  <text x="177.4" y="474.5" fill="#7882a5">:</text>
+  <text x="200.8" y="474.5" fill="#ffdc41">05:00 (AC)</text>
+  <text x="466" y="474.5" fill="#7882a5">Inactivo</text>
+  <text x="567.4" y="474.5" fill="#7882a5">:</text>
+  <text x="590.8" y="474.5" fill="#00e6ff">01:18</text>
+  <text x="76" y="494.5" fill="#7882a5">Auto-Off</text>
+  <text x="177.4" y="494.5" fill="#7882a5">:</text>
+  <text x="200.8" y="494.5" fill="#ffaf37">10:30 (40:48)</text>
+  <text x="466" y="494.5" fill="#7882a5">Proximo</text>
+  <text x="567.4" y="494.5" fill="#7882a5">:</text>
+  <text x="590.8" y="494.5" fill="#ffdc41">00:42</text>
+</g>
+
+<!-- Rows 23-24: Compact Hotkey Bar -->
+<g font-family="'Cascadia Mono','JetBrains Mono','Consolas','DejaVu Sans Mono',monospace" font-size="13.2">
+  <text x="76" y="534.5"><tspan fill="#ffe16e" font-weight="600">[+/-]</tspan><tspan fill="#7882a5"> Tiempo</tspan></text>
+  <text x="234.6" y="534.5"><tspan fill="#ffe16e" font-weight="600">[P]</tspan><tspan fill="#7882a5"> Pausa</tspan></text>
+  <text x="364.6" y="534.5"><tspan fill="#ffe16e" font-weight="600">[F]</tspan><tspan fill="#7882a5"> Pulso</tspan></text>
+  <text x="494.6" y="534.5"><tspan fill="#ffe16e" font-weight="600">[S]</tspan><tspan fill="#7882a5"> Smart</tspan></text>
+  <text x="624.6" y="534.5"><tspan fill="#ffe16e" font-weight="600">[H]</tspan><tspan fill="#7882a5"> Humano</tspan></text>
+  <text x="76" y="554.5"><tspan fill="#ffe16e" font-weight="600">[A]</tspan><tspan fill="#7882a5"> Auto-PC</tspan></text>
+  <text x="234.6" y="554.5"><tspan fill="#ffe16e" font-weight="600">[C]</tspan><tspan fill="#7882a5"> Color</tspan></text>
+  <text x="364.6" y="554.5"><tspan fill="#ffe16e" font-weight="600">[K]</tspan><tspan fill="#7882a5"> Tecla</tspan></text>
+  <text x="494.6" y="554.5"><tspan fill="#ffe16e" font-weight="600">[T]</tspan><tspan fill="#7882a5"> Auto-Off</tspan></text>
+  <text x="624.6" y="554.5"><tspan fill="#ffe16e" font-weight="600">[Q]</tspan><tspan fill="#7882a5"> Salir</tspan></text>
+</g>
+</svg>
