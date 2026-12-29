@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="hdr-title hdr-desc">
 <title id="hdr-title">KeepAlive2 · PAC-GHOST KEEPALIVE — Retro Arcade Edition</title>
-<desc id="hdr-desc">Banner vectorial de KeepAlive2 mostrando los cuatro fantasmas pixel-art 14x14 reales del script: Inky, Blinky, Pinky y Clyde.</desc>
+<desc id="hdr-desc">Vector banner for KeepAlive2 featuring the four 14x14 pixel-art ghosts from the script: Inky, Blinky, Pinky, and Clyde.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#070b18"/>
@@ -29,8 +29,8 @@
 <g font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif">
   <text x="52" y="84" font-size="13" font-weight="600" letter-spacing="2.8" fill="#7dd3fc">WINDOWS CONSOLE UTILITY / RETRO ARCADE EDITION</text>
   <text x="48" y="168" font-size="74" font-weight="800" letter-spacing="-2.5" fill="#f8fafc">KeepAlive<tspan fill="#ffe646">2</tspan></text>
-  <text x="52" y="212" font-size="21" font-weight="500" fill="#cbd5e1">Utilidad portable anti-inactividad para Windows.</text>
-  <text x="52" y="246" font-size="16" fill="#8da2c6">Un solo .cmd · CMD + PowerShell 5.1 + Win32 P/Invoke.</text>
+  <text x="52" y="212" font-size="21" font-weight="500" fill="#cbd5e1">Portable anti-idle utility for Windows.</text>
+  <text x="52" y="246" font-size="16" fill="#8da2c6">Single .cmd file · CMD + PowerShell 5.1 + Win32 P/Invoke.</text>
 </g>
 <text x="52" y="294" font-family="'Cascadia Mono','JetBrains Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#7ee8c7">ZERO DEPENDENCIES  /  TUI 62×25  /  SMART IDLE  /  AUTO-PC</text>
 
@@ -47,7 +47,7 @@
 <!-- Cabinet header labels -->
 <g font-family="'Cascadia Mono','JetBrains Mono','Consolas','DejaVu Sans Mono',monospace" font-size="13" font-weight="700">
   <text x="694" y="61" fill="#ffe646" letter-spacing="0.8">PAC-GHOST · 10 FPS</text>
-  <text x="1126" y="61" text-anchor="end" fill="#28ff5f">[● ACTIVO]</text>
+  <text x="1126" y="61" text-anchor="end" fill="#28ff5f">[● ACTIVE]</text>
 </g>
 
 <!-- Subtle stars inside cabinet -->

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="610" viewBox="0 0 880 610" role="img" aria-labelledby="prev-title prev-desc">
-<title id="prev-title">Vista previa de PAC-GHOST KEEPALIVE en Windows Terminal</title>
-<desc id="prev-desc">Maqueta vectorial fiel del frame 62x25 de keepalive2.cmd con fantasma Inky 14x14, estrellas, barra de progreso, tabla de telemetría y atajos en vivo.</desc>
+<title id="prev-title">PAC-GHOST KEEPALIVE preview in Windows Terminal</title>
+<desc id="prev-desc">Faithful vector rendering of the 62x25 keepalive2.cmd console frame showing the Spanish TUI with the 14x14 Inky sprite, starfield, progress bar, telemetry table, and live hotkeys.</desc>
 <defs>
   <linearGradient id="termBg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0%" stop-color="#0b1020"/>
